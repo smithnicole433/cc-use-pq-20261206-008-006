@@ -1,0 +1,14 @@
+{
+  "name": "gallery-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.23.4", "npm": "10.9.9" },
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/check-syntax.js",
+    "test": "node --test tests/*.test.js",
+    "acceptance": "node tests/acceptance.js"
+  }
+}
