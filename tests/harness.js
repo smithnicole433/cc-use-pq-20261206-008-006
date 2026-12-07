@@ -111,6 +111,9 @@ export async function fixture(t, { leaseMilliseconds = 15_000 } = {}) {
     root: join(root, screen.name), client: transport, clock: () => now
   });
   const replay = (screen, envelope) => request(screen.name, 'receipts', 'POST', envelope);
+  const replayPreview = (screen, envelope) => request(screen.name, 'previews/receipts', 'POST', envelope);
+  const reviewExcerpt = (excerpt, result = 'approved', reason = 'Excerpt cleared') =>
+    request('checker', 'excerpts/' + excerpt.digest + '/review', 'POST', { result, reason });
   const audit = async () => {
     const result = [];
     let after = 0;
@@ -123,7 +126,8 @@ export async function fixture(t, { leaseMilliseconds = 15_000 } = {}) {
   };
   return {
     location, root, tokens, secret, request, client, content, operator, channel, curator,
-    enroll, studio, draft, review, promote, withdraw, release, claim, state, agent, replay, audit,
+    enroll, studio, draft, review, promote, withdraw, release, claim, state, agent, replay,
+    replayPreview, reviewExcerpt, audit,
     advance: delta => { now += delta; },
     address: () => running.address,
     stop: () => running.close(),

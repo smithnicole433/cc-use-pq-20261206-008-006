@@ -9,7 +9,7 @@ import { newPublicKey } from './lib/trust/signatures.js';
 async function main() {
   const [configFile, action, exhibit, ...extra] = process.argv.slice(2);
   ensure(configFile && exhibit && extra.length === 0, 400, 'EXPECTED_CONFIG_ACTION_EXHIBIT');
-  oneOf(action, ['install', 'playback'], 'action');
+  oneOf(action, ['install', 'playback', 'preview', 'excerpts'], 'action');
   const config = JSON.parse(await readFile(configFile, 'utf8'));
   fields(config, ['address', 'terminal', 'keyId', 'privateKeyPath', 'root', 'trustedKeys']);
   ensure(config.trustedKeys && typeof config.trustedKeys === 'object' &&
